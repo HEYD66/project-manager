@@ -2,6 +2,26 @@
 
 面向 Windows 的本地项目管理与服务器运维桌面工具（Tauri v2 + Rust + React 19 + TypeScript + Ant Design 6 + Monaco Editor + SQLite 便携版）。用来扫描、登记、分类、搜索和快速打开散落在各处的项目文件夹，支持安全迁移、内置编辑器、Git 历史、GitHub 同步 / Release 发布、本机运行环境诊断清理，以及集成主密码保险库的 SSH / SFTP / 端口隧道服务器工作台。
 
+## 界面预览
+
+### 项目列表（浅色 / 深色）
+
+![项目列表（暖色浅色）](screenshots/01-projects-light.png)
+
+![项目列表（暖棕深色）](screenshots/02-projects-dark.png)
+
+### 服务器一体化工作台（SSH 终端 + SFTP + 实时监控 + 一键端口隧道）
+
+![服务器一体化工作台](screenshots/03-server-workspace.png)
+
+![一键端口隧道](screenshots/04-server-tunnel.png)
+
+### 内置 Monaco 代码编辑器与运行环境管理
+
+![内置 Monaco 代码编辑器](screenshots/05-editor.png)
+
+![运行环境诊断与清理](screenshots/06-env-manager.png)
+
 ## 从源码运行
 
 需要 Windows 10/11、Node.js（推荐 22+）、Rust（MSVC 工具链）、Git、WebView2。

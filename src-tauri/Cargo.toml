@@ -1,0 +1,52 @@
+[package]
+name = "project-manager"
+version = "0.1.0"
+description = "本地项目管理器"
+authors = ["you"]
+edition = "2021"
+
+[lib]
+name = "project_manager_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.41", features = ["bundled"] }
+walkdir = "2.5"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+# 内置编辑器：读写 GBK 等非 UTF-8 编码的文件
+encoding_rs = "0.8"
+base64 = "0.22"
+# 上传 Release 附件时需要逐字节统计进度，gh 不提供，所以直接调用 GitHub 上传接口
+ureq = { version = "2", default-features = false, features = ["tls", "proxy-from-env"] }
+dunce = "1.0"
+trash = "5"
+sha2 = "0.10"
+junction = "2"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+# 服务器管理：主密码便携保险库（Argon2id + AES-256-GCM + 内存清零）与纯 Rust 异步 SSH / SFTP
+argon2 = "0.5"
+aes-gcm = "0.10"
+zeroize = "1"
+getrandom = "0.2"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "sync", "time", "fs"] }
+russh = { version = "0.65", default-features = false, features = ["ring", "rsa", "flate2"] }
+russh-sftp = "4"
+windows-sys = { version = "0.59", features = ["Win32_Storage_FileSystem", "Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_System_Registry", "Win32_UI_Shell", "Win32_System_Threading"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+strip = true

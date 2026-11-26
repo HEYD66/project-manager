@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>项目管理器</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // 页面脚本出错时不能只留一个空白窗口：界面是空的就把错误显示出来；开发模式下顺便写进 scripts/tmp/frontend-errors.log。
+      // 放在模块脚本之前，模块加载失败（import 报错）也能捕获到。
+      (function () {
+        var logs = [];
+        function render() {
+          var root = document.getElementById("root");
+          if (!root || root.childElementCount > 0 || !logs.length) return;
+          var box = document.getElementById("boot-error");
+          if (!box) {
+            box = document.createElement("div");
+            box.id = "boot-error";
+            box.style.cssText =
+              "position:fixed;inset:24px;padding:20px;overflow:auto;font:13px/1.6 'Segoe UI','Microsoft YaHei UI',sans-serif;" +
+              "background:#fff;color:#a8071a;border:1px solid #ffccc7;border-radius:8px;user-select:text;z-index:99999";
+            box.innerHTML =
+              '<div style="font-size:15px;font-weight:600;margin-bottom:8px">界面加载出错</div>' +
+              '<button onclick="location.reload()" style="margin-bottom:12px">重新加载</button>' +
+              '<pre id="boot-error-text" style="white-space:pre-wrap;margin:0"></pre>';
+            document.body.appendChild(box);
+          }
+          document.getElementById("boot-error-text").textContent = logs.join("\n\n");
+        }
+        function report(msg) {
+          logs.push(msg);
+          try {
+            if (location.hostname === "localhost") fetch("/__dev-error-log", { method: "POST", body: msg }).catch(function () {});
+          } catch (e) {}
+          // React 出错时会先卸载界面再报告，稍等一下再判断界面是不是空的
+          setTimeout(render, 50);
+        }
+        window.__reportError = report;
+        window.addEventListener("error", function (e) {
+          if (!e.error && !e.message) return; // 图片等资源加载失败，不算脚本错误
+          report("[error] " + (e.error && e.error.stack ? e.error.stack : e.message + " @ " + e.filename + ":" + e.lineno));
+        });
+        window.addEventListener("unhandledrejection", function (e) {
+          var r = e.reason;
+          report("[unhandledrejection] " + (r && r.stack ? r.stack : String(r)));
+        });
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

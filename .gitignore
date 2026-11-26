@@ -1,0 +1,13 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/schemas/
+*.log
+demo/
+# 纯前端演示模式（npm run demo）的模拟实现要入库
+!src/demo/
+scripts/tmp/
+# 本机的 Windows 快捷方式（例如给 start.cmd 建的桌面快捷方式）
+*.lnk
+# 新建 / 克隆的项目默认放在这里，它们是各自独立的仓库
+projects/
